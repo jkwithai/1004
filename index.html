@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>비타민 커피</title>
+
+    <style>
+        /* -------------------------
+   기본 설정
+------------------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Pretendard", "Noto Sans KR", sans-serif;
+            background: #f8f4ef;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        /* -------------------------
+   상단 메뉴
+------------------------- */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, .9);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #7a4a2a;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #a35f2d;
+        }
+
+        /* -------------------------
+   메인 히어로 영역
+------------------------- */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(rgba(255, 248, 240, .85), rgba(255, 248, 240, .85)),
+                url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=80") center/cover;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            color: #5d3822;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 35px;
+        }
+
+        button {
+            border: none;
+            background: #8b5a3c;
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 17px;
+            transition: .3s;
+        }
+
+        button:hover {
+            background: #6f4329;
+            transform: translateY(-2px);
+        }
+
+        /* -------------------------
+   공통 섹션
+------------------------- */
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 80px 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #6d4328;
+            margin-bottom: 45px;
+            font-size: 34px;
+        }
+
+        /* -------------------------
+   메뉴 카드
+------------------------- */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card h3 {
+            color: #7b4b2d;
+            margin-bottom: 10px;
+        }
+
+        .highlight {
+            color: #b56539;
+        }
+
+        .card p {
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #b56539;
+        }
+
+        /* -------------------------
+   위치 정보
+------------------------- */
+        .info {
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+        }
+
+        .info p {
+            margin: 12px 0;
+            font-size: 18px;
+        }
+
+        /* -------------------------
+   푸터
+------------------------- */
+        footer {
+            background: #5c3b28;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+        }
+
+        /* -------------------------
+   모바일
+------------------------- */
+        @media(max-width:700px) {
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==========================
+     상단 메뉴
+========================== -->
+    <header>
+
+        <nav>
+
+            <div class="logo">비타민 커피</div>
+
+            <ul>
+                <li><a href="#">홈</a></li>
+                <li><a href="#menu">메뉴</a></li>
+                <li><a href="#location">위치</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- ==========================
+     메인 화면
+========================== -->
+    <section class="hero">
+
+        <div>
+
+            <h1>오늘도 커피 한 잔의 여유</h1>
+
+            <p>
+                향긋한 원두와 따뜻한 공간에서<br>
+                비타민처럼 기분 좋은 하루를 시작하세요.
+            </p>
+
+            <!-- 버튼을 누르면 메뉴 영역으로 이동 -->
+            <button id="menuBtn">메뉴 보기</button>
+
+        </div>
+
+    </section>
+
+    <!-- ==========================
+     인기 메뉴
+========================== -->
+    <section id="menu">
+
+        <h2>인기 메뉴</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>비타민 <span class="highlight">라떼</span></h3>
+                <p>부드러운 우유와 진한 에스프레소의 조화</p>
+                <div class="price">5,000원</div>
+            </div>
+
+            <div class="card">
+                <h3>허니 바닐라 라떼</h3>
+                <p>달콤한 꿀 향이 은은하게 퍼지는 라떼</p>
+                <div class="price">5,500원</div>
+            </div>
+
+            <div class="card">
+                <h3>콜드브루</h3>
+                <p>깊고 깔끔한 풍미를 오래 즐기는 커피</p>
+                <div class="price">4,800원</div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ==========================
+     위치 안내
+========================== -->
+    <section id="location">
+
+        <h2>매장 안내</h2>
+
+        <div class="info">
+
+            <p><strong>📍 위치</strong><br>
+                서울시 어디구 어디로 123 비타민 커피
+            </p>
+
+            <p><strong>🕒 영업시간</strong><br>
+                매일 09:00 ~ 21:00
+            </p>
+
+            <p><strong>☎ 문의</strong><br>
+                02-1234-5678
+            </p>
+
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 비타민 커피 | Coffee makes your day better.
+    </footer>
+
+    <script>
+        // ------------------------------------
+        // "메뉴 보기" 버튼 클릭 이벤트
+        // ------------------------------------
+        const menuBtn = document.getElementById("menuBtn");
+
+        menuBtn.addEventListener("click", function () {
+
+            // 메뉴 영역으로 부드럽게 이동
+            document.getElementById("menu").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        });
+
+        // ------------------------------------
+        // 페이지가 열리면 콘솔에 출력
+        // (JavaScript 예시)
+        // ------------------------------------
+        console.log("비타민 커피 홈페이지가 실행되었습니다.");
+
+    </script>
+
+</body>
+
+</html>
